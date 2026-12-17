@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d19">
+<title>ثلاثة أسرار</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#39234c,#100d19 65%);color:#eee0fa;font-family:Cairo,sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none}
+.star{position:absolute;background:white;border-radius:50%;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+main{position:relative;z-index:1;width:min(100%,500px);min-height:100vh;margin:auto;padding:35px 22px;display:flex;align-items:center;justify-content:center}
+.screen{display:none;width:100%;text-align:center;animation:appear .7s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.small{color:#c39ce8;letter-spacing:3px;font-size:11px;margin-bottom:25px}
+h1,h2{font-family:Amiri,serif;font-weight:400}
+h1{font-size:48px;line-height:1.5}
+h2{font-size:35px}
+p{color:#b9a9c9;line-height:2;font-size:14px}
+.moon{font-size:65px;color:#e3c4ff;filter:drop-shadow(0 0 20px #b994e8);margin:15px}
+.line{width:60px;height:1px;background:#c39ce8;margin:25px auto}
+button{border:1px solid #a77bcf;background:linear-gradient(120deg,#68428b,#392448);color:white;padding:13px 28px;border-radius:30px;font-family:inherit;font-size:14px;cursor:pointer;margin-top:20px}
+button:disabled{opacity:.3}
+input,textarea{width:100%;background:#211a2d;color:white;border:1px solid #654c7b;border-radius:14px;padding:15px;font-family:inherit;text-align:center;font-size:14px;margin-top:15px}
+.gifts{display:grid;gap:15px;margin-top:30px}
+.gift{background:#211a2d;border:1px solid #493657;border-radius:18px;padding:20px;display:flex;align-items:center;gap:15px;text-align:right;cursor:pointer}
+.gift .emoji{font-size:35px}
+.gift h3{margin:0;font-size:15px}
+.gift p{margin:3px 0;font-size:12px}
+.gift-status{margin-right:auto;color:#c39ce8;font-size:12px}
+.locked{opacity:.35;cursor:not-allowed}
+.available{border-color:#b994e8;box-shadow:0 0 20px #b994e822}
+.done{border-color:#8f76a9}
+.card{background:#211a2d;border:1px solid #59446c;border-radius:22px;padding:25px 20px;margin-top:25px}
+.big{font-size:55px}
+audio{width:100%;margin-top:20px}
+.photo{width:100%;max-height:380px;object-fit:contain;border-radius:15px;margin-top:20px;display:none}
+.memory{font-family:Amiri,serif;font-size:23px;line-height:2.2;white-space:pre-wrap}
+.progress{height:3px;background:#34283f;margin:25px 0}
+.progress span{display:block;height:100%;background:#c39ce8;width:0;transition:.4s}
+.footer{font-size:10px;color:#786887;margin-top:40px;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<main>
+
+<section class="screen active" id="welcome">
+<div class="small">A LITTLE SECRET FOR YOU</div>
+<div class="moon">☾</div>
+<h1>ثلاثة أشياء...<br>وثلاث حكايات</h1>
+<div class="line"></div>
+<p>بعض الأشياء لا تُقال بالكلمات،<br>بل تُهدى لمن يستحقها.</p>
+<p>هناك شيء صغير أعددته لك...</p>
+<button onclick="show('question')">افتح الرسالة ✧</button>
+<div class="footer">MADE WITH LOVE</div>
+</section>
+
+<section class="screen" id="question">
+<div class="small">BEFORE EVERYTHING</div>
+<div class="moon">✧</div>
+<h2>لديّ سؤال لك...</h2>
+<p id="questionText"></p>
+<input id="answer" placeholder="اكتب إجابتك هنا..." maxlength="500">
+<button onclick="submitAnswer()">إرسال الإجابة</button>
+</section>
+
+<section class="screen" id="gifts">
+<div class="small">THREE LITTLE SECRETS</div>
+<h2>أعددت لك ثلاث هدايا</h2>
+<p>افتحها واحدة تلو الأخرى...<br>فلكل واحدة حكاية.</p>
+<div class="progress"><span id="progress"></span></div>
+<div class="gifts">
+<div class="gift available" id="gift0" onclick="openGift(0)">
+<div class="emoji">🎵</div><div><h3>الهدية الأولى</h3><p>لحن أحبّه...</p></div><div class="gift-status">افتحها</div>
+</div>
+<div class="gift locked" id="gift1">
+<div class="emoji">📷</div><div><h3>الهدية الثانية</h3><p>صورة لها مكانة...</p></div><div class="gift-status">🔒</div>
+</div>
+<div class="gift locked" id="gift2">
+<div class="emoji">💌</div><div><h3>الهدية الثالثة</h3><p>ذكرى لا تُنسى...</p></div><div class="gift-status">🔒</div>
+</div>
+</div>
+</section>
+
+<section class="screen" id="song">
+<div class="small">THE FIRST SECRET</div>
+<div class="moon">♫</div>
+<h2>لحن يشبه الحكاية</h2>
+<p>هناك أغانٍ نسمعها، وأغانٍ نشعر بها...</p>
+<div class="card">
+<div class="big">🎧</div>
+<h3 id="songName">البدلة والفستان</h3>
+<p>أغنية اخترتها لك.</p>
+<audio id="audio" controls preload="none"></audio>
+</div>
+<button onclick="completeGift(0)">انتهيت، افتح الهدية التالية</button>
+</section>
+
+<section class="screen" id="photo">
+<div class="small">THE SECOND SECRET</div>
+<div class="moon">✧</div>
+<h2>صورة تختصر الكثير</h2>
+<p>بعض الصور تحتفظ بأشياء لا تستطيع الكلمات وصفها.</p>
+<div class="card">
+<img id="picture" class="photo" alt="صورتنا">
+<div id="photoPlaceholder" class="big">📷</div>
+<p id="photoCaption">صورة تحمل معنى خاصًا...</p>
+</div>
+<button onclick="completeGift(1)">انتهيت، افتح الهدية الأخيرة</button>
+</section>
+
+<section class="screen" id="memory">
+<div class="small">THE THIRD SECRET</div>
+<div class="moon">♡</div>
+<h2>ذكرى لا تغيب</h2>
+<div class="card">
+<div class="memory" id="memoryText"></div>
+</div>
+<button onclick="completeGift(2)">أكمل الحكاية</button>
+</section>
+
+<section class="screen" id="ending">
+<div class="small">THE LAST PAGE</div>
+<div class="moon">☾</div>
+<h1>وهنا تنتهي الهدايا...</h1>
+<div class="line"></div>
+<p id="endingText"></p>
+<p>بعض الأشياء لا تحتاج إلى مناسبة<br>كي تصبح ذكرى جميلة.</p>
+<div class="footer">WITH LOVE, ALWAYS</div>
+</section>
+
+</main>
+
+<script>
+// عدّل محتوى الهدايا من هنا لاحقًا
+const CONFIG = {
+question: "اكتب سؤالك هنا...",
+songName: "البدلة والفستان",
+songUrl: "",
+photoUrl: "",
+photoCaption: "صورة تحمل معنى خاصًا...",
+memory: "اكتب هنا الذكرى التي لا تريد نسيانها...",
+ending: "هذه الهدايا الثلاث كانت طريقتي لأقول لك شيئًا جميلًا..."
+};
+
+document.getElementById('questionText').textContent=CONFIG.question;
+document.getElementById('songName').textContent=CONFIG.songName;
+document.getElementById('audio').src=CONFIG.songUrl;
+document.getElementById('memoryText').textContent=CONFIG.memory;
+document.getElementById('endingText').textContent=CONFIG.ending;
+document.getElementById('photoCaption').textContent=CONFIG.photoCaption;
+
+if(CONFIG.photoUrl){
+document.getElementById('picture').src=CONFIG.photoUrl;
+document.getElementById('picture').style.display='block';
+document.getElementById('photoPlaceholder').style.display='none';
+}
+
+const stars=document.getElementById('stars');
+for(let i=0;i<90;i++){
+const s=document.createElement('i');
+s.className='star';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.width=(Math.random()*2+1)+'px';
+s.style.height=s.style.width;
+s.style.animationDelay=Math.random()*3+'s';
+stars.appendChild(s);
+}
+
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+function submitAnswer(){
+const a=document.getElementById('answer').value.trim();
+if(!a){alert('اكتب إجابتك أولًا ❤️');return;}
+show('gifts');
+}
+
+let completed=0;
+function openGift(n){
+if(n!==completed)return;
+const ids=['song','photo','memory'];
+if(n===2){
+document.getElementById('memoryText').textContent=CONFIG.memory;
+}
+show(ids[n]);
+if(n===0)document.getElementById('audio').currentTime=0;
+}
+
+function completeGift(n){
+if(n!==completed)return;
+if(n===0)document.getElementById('audio').pause();
+completed++;
+const gift=document.getElementById('gift'+n);
+gift.classList.remove('available');
+gift.classList.add('done');
+gift.querySelector('.gift-status').textContent='✓ اكتملت';
+document.getElementById('progress').style.width=(completed/3*100)+'%';
+
+if(completed===3){
+show('ending');
+return;
+}
+const next=document.getElementById('gift'+completed);
+next.classList.remove('locked');
+next.classList.add('available');
+next.querySelector('.gift-status').textContent='افتحها';
+show('gifts');
+}
+</script>
+</body>
+</html>
